@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>orders.attention</title>
+<style>
+:root { color-scheme: light dark; --bg: #ffffff; --fg: #1a1a1a; --panel: #f3f3f3; --accent: #1d4ed8; --accent-fg: #ffffff; }
+[data-theme="dark"] { --bg: #141414; --fg: #f2f2f2; --panel: #232323; --accent: #8ab4f8; --accent-fg: #0b1a33; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+main { padding: 16px; }
+[data-layout="two-column"] .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+section { background: var(--panel); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+p { margin: 0 0 12px; }
+.field { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.field .ref { font-family: ui-monospace, monospace; opacity: .75; }
+.action { margin: 0 8px 8px 0; padding: 8px 14px; border: 1px solid var(--fg); border-radius: 6px; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
+.action[data-primary="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+</style></head>
+<body><main data-theme="dark" data-layout="two-column">
+<h1>orders.attention</h1><p>Decide which orders need action today</p>
+<div class="columns"><section aria-label="Main" data-facet="primary"><div class="field" title="first: highlighted in the document"><span class="label">disputed_orders</span><span class="ref">data.orders.disputed</span></div></section><section aria-label="More" data-facet="secondary"><div class="field" title="after the emphasised fields"><span class="label">overdue_orders</span><span class="ref">data.orders.overdue</span></div><div class="field" title="after the emphasised fields"><span class="label">revenue_today</span><span class="ref">data.revenue.today</span></div></section></div>
+<section aria-label="Actions" data-facet="actions"><button type="button" class="action" data-primary="true" title="allowed by permissions">contact.customer</button><button type="button" class="action" data-primary="false" title="allowed by permissions">issue.refund</button></section>
+</main></body></html>
