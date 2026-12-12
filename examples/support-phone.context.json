@@ -1,0 +1,5 @@
+{
+  "viewer": { "role": "support", "locale": "en-US" },
+  "environment": { "theme": "light", "device": "phone" },
+  "permissions": { "contact.customer": true, "issue.refund": false }
+}

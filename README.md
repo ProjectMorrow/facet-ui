@@ -27,8 +27,36 @@ render it into their own set of components, the same way for everyone.
 The same description can produce a different interface for a finance lead, a
 support agent and a customer, without anyone writing three screens.
 
-> **Status: design stage.** There is no working code yet. Everything below the
-> status line is a proposal.
+> **Status: early prototype.** A first renderer exists. It takes a document
+> and a context and produces an interface, with an explanation for each
+> choice. Its rules are deliberately simple and easy to change.
+
+## Try it
+
+```bash
+npm install
+npm run build
+
+node dist/cli.js explain examples/orders.document.json examples/finance-desktop.context.json
+node dist/cli.js render  examples/orders.document.json examples/support-phone.context.json
+```
+
+The same `examples/orders.document.json` produces a two-column dark interface
+for the finance context and a single-column light interface for the support
+context on a phone.
+
+### What the first renderer decides
+
+| Choice | Rule today |
+| --- | --- |
+| Layout | One column on a phone, two columns on a tablet or desktop |
+| Field order | Highlighted fields first, then fields whose name mentions the viewer's role, then the rest |
+| Actions | Only those the viewer's permissions allow; the first is the primary action |
+| Direction | Right to left for Arabic, Hebrew and Persian locales |
+| Theme | Taken from the context |
+
+Every rule is in `src/rules.ts`. Every part of the output carries the reason
+for it, which `facet explain` prints.
 
 ## Why
 
@@ -149,8 +177,8 @@ The full survey is in [`docs/RESEARCH.md`](./docs/RESEARCH.md).
 
 ## Roadmap
 
-1. **Write the format.** Define documents and context, with examples.
-2. **Build the first renderer.** Web only, with a small fixed set of views.
+1. **Write the format.** Done in a first form; it will change with use.
+2. **Build the first renderer.** Done for plain web pages.
 3. **Measure.** Show the same document to different contexts and check that the
    result is stable and explainable.
 4. **Test with real users.** Do people prefer an interface adapted to them, and
