@@ -82,6 +82,23 @@ describe('facet renderer', () => {
     expect(() => render({ ...document, colour: 'red' }, context())).toThrow();
   });
 
+  it('shows the words given for a field or action, and the name otherwise', () => {
+    const labelled = render(
+      {
+        ...document,
+        content: { disputed_orders: { ref: 'data.d', label: 'Disputed <orders>' } },
+        actions: [{ key: 'contact.customer', label: 'Contact customer' }],
+      },
+      context()
+    );
+    const html = toHtml(labelled);
+    expect(html).toContain('Disputed &lt;orders&gt;');
+    expect(html).toContain('>Contact customer</button>');
+    const plain = toHtml(render(document, context()));
+    expect(plain).toContain('>disputed_orders</span>');
+    expect(plain).toContain('>contact.customer</button>');
+  });
+
   it('can explain each choice', () => {
     const lines = explain(render(document, context()));
     expect(lines).toContain('two-column: device of the viewer');

@@ -51,6 +51,7 @@ context on a phone.
 | --- | --- |
 | Layout | One column on a phone, two columns on a tablet or desktop |
 | Field order | Highlighted fields first, then fields whose name mentions the viewer's role, then the rest |
+| Wording | The words given in the document; a field's name when none are given |
 | Actions | Only those the viewer's permissions allow; the first is the primary action |
 | Direction | Right to left for Arabic, Hebrew and Persian locales |
 | Theme | Taken from the context |
