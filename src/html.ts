@@ -19,17 +19,16 @@ main { padding: 16px; }
 section { background: var(--panel); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
 h1 { font-size: 20px; margin: 0 0 4px; }
 p { margin: 0 0 12px; }
-.field { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
-.field .ref { font-family: ui-monospace, monospace; opacity: .75; }
+.field { padding: 4px 0; }
 .action { margin: 0 8px 8px 0; padding: 8px 14px; border: 1px solid var(--fg); border-radius: 6px; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
 .action[data-primary="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 `;
 
 function itemHtml(item: Item): string {
   if (item.kind === 'field') {
-    return `<div class="field" title="${escapeHtml(item.why)}"><span class="label">${escapeHtml(item.key)}</span><span class="ref">${escapeHtml(item.ref)}</span></div>`;
+    return `<div class="field" title="${escapeHtml(item.why)}"><span class="label">${escapeHtml(item.label)}</span></div>`;
   }
-  return `<button type="button" class="action" data-primary="${item.primary}" title="${escapeHtml(item.why)}">${escapeHtml(item.key)}</button>`;
+  return `<button type="button" class="action" data-primary="${item.primary}" title="${escapeHtml(item.why)}">${escapeHtml(item.label)}</button>`;
 }
 
 function sectionHtml(section: Section): string {

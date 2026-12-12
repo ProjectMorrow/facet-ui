@@ -1,10 +1,10 @@
-import { DocumentSchema, type Document } from './document.js';
+import { DocumentSchema, labelOf, referenceOf, type Document } from './document.js';
 import { ContextSchema, type Context } from './context.js';
 import { directionFor, emphasisedKeys, layoutFor, visibleActions, type Direction, type Layout } from './rules.js';
 
 export type Item =
-  | { kind: 'field'; key: string; ref: string; why: string }
-  | { kind: 'action'; key: string; primary: boolean; why: string };
+  | { kind: 'field'; key: string; ref: string; label: string; why: string }
+  | { kind: 'action'; key: string; label: string; primary: boolean; why: string };
 
 export interface Section {
   kind: 'section';
@@ -14,7 +14,10 @@ export interface Section {
   children: Item[];
 }
 
-/** The renderer's decisions, before any HTML is produced. */
+/**
+ * The renderer's decisions, before any HTML is produced. Each field keeps the
+ * data reference it is bound to; the reference is not shown to the viewer.
+ */
 export interface Decision {
   kind: 'root';
   view: string;
@@ -41,7 +44,8 @@ export function render(documentInput: unknown, contextInput: unknown): Decision 
   const field = (key: string, why: string): Item => ({
     kind: 'field',
     key,
-    ref: document.content[key],
+    ref: referenceOf(document.content[key]),
+    label: labelOf(document.content[key], key),
     why,
   });
   const whyFirst = (key: string): string =>
@@ -75,6 +79,7 @@ export function render(documentInput: unknown, contextInput: unknown): Decision 
     children: visibleActions(document, context.permissions).map<Item>(action => ({
       kind: 'action',
       key: action.key,
+      label: action.label,
       primary: action.primary,
       why: action.why,
     })),

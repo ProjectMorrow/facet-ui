@@ -2,10 +2,13 @@
   "view": "orders.attention",
   "purpose": "Decide which orders need action today",
   "content": {
-    "overdue_orders": "data.orders.overdue",
-    "disputed_orders": "data.orders.disputed",
-    "revenue_today": "data.revenue.today"
+    "overdue_orders": { "ref": "data.orders.overdue", "label": "Orders past their date" },
+    "disputed_orders": { "ref": "data.orders.disputed", "label": "Disputed orders" },
+    "revenue_today": { "ref": "data.revenue.today", "label": "Revenue today" }
   },
   "highlight": ["disputed_orders"],
-  "actions": ["contact.customer", "issue.refund"]
+  "actions": [
+    { "key": "contact.customer", "label": "Contact customer" },
+    { "key": "issue.refund", "label": "Issue refund" }
+  ]
 }

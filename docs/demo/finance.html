@@ -11,13 +11,12 @@ main { padding: 16px; }
 section { background: var(--panel); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
 h1 { font-size: 20px; margin: 0 0 4px; }
 p { margin: 0 0 12px; }
-.field { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
-.field .ref { font-family: ui-monospace, monospace; opacity: .75; }
+.field { padding: 4px 0; }
 .action { margin: 0 8px 8px 0; padding: 8px 14px; border: 1px solid var(--fg); border-radius: 6px; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
 .action[data-primary="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 </style></head>
 <body><main data-theme="dark" data-layout="two-column">
 <h1>orders.attention</h1><p>Decide which orders need action today</p>
-<div class="columns"><section aria-label="Main" data-facet="primary"><div class="field" title="first: highlighted in the document"><span class="label">disputed_orders</span><span class="ref">data.orders.disputed</span></div></section><section aria-label="More" data-facet="secondary"><div class="field" title="after the emphasised fields"><span class="label">overdue_orders</span><span class="ref">data.orders.overdue</span></div><div class="field" title="after the emphasised fields"><span class="label">revenue_today</span><span class="ref">data.revenue.today</span></div></section></div>
-<section aria-label="Actions" data-facet="actions"><button type="button" class="action" data-primary="true" title="allowed by permissions">contact.customer</button><button type="button" class="action" data-primary="false" title="allowed by permissions">issue.refund</button></section>
+<div class="columns"><section aria-label="Main" data-facet="primary"><div class="field" title="first: highlighted in the document"><span class="label">Disputed orders</span></div></section><section aria-label="More" data-facet="secondary"><div class="field" title="after the emphasised fields"><span class="label">Orders past their date</span></div><div class="field" title="after the emphasised fields"><span class="label">Revenue today</span></div></section></div>
+<section aria-label="Actions" data-facet="actions"><button type="button" class="action" data-primary="true" title="allowed by permissions">Contact customer</button><button type="button" class="action" data-primary="false" title="allowed by permissions">Issue refund</button></section>
 </main></body></html>
