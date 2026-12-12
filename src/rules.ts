@@ -1,4 +1,4 @@
-import type { Document } from './document.js';
+import { actionKey, actionLabel, type Document } from './document.js';
 import type { Context } from './context.js';
 
 /**
@@ -38,6 +38,7 @@ export function emphasisedKeys(document: Document, role: string): string[] {
 
 export interface VisibleAction {
   key: string;
+  label: string;
   primary: boolean;
   why: string;
 }
@@ -48,10 +49,12 @@ export function visibleActions(
   permissions: Record<string, boolean>
 ): VisibleAction[] {
   return document.actions
-    .filter(action => permissions[action] !== false)
-    .map((action, index) => ({
-      key: action,
+    .map(action => ({ action, key: actionKey(action) }))
+    .filter(({ key }) => permissions[key] !== false)
+    .map(({ action, key }, index) => ({
+      key,
+      label: actionLabel(action),
       primary: index === 0,
-      why: permissions[action] === true ? `allowed by permissions` : `not restricted by permissions`,
+      why: permissions[key] === true ? `allowed by permissions` : `not restricted by permissions`,
     }));
 }
