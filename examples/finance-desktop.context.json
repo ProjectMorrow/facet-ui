@@ -1,0 +1,5 @@
+{
+  "viewer": { "role": "finance", "locale": "en-GB" },
+  "environment": { "theme": "dark", "device": "desktop" },
+  "permissions": { "contact.customer": true, "issue.refund": true }
+}
