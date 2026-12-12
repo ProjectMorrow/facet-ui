@@ -45,6 +45,8 @@ The same `examples/orders.document.json` produces a two-column dark interface
 for the finance context and a single-column light interface for the support
 context on a phone.
 
+**See it without building anything:** https://projectmorrow.github.io/facet-ui/demo/
+
 ### What the first renderer decides
 
 | Choice | Rule today |
