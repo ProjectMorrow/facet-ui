@@ -1,5 +1,5 @@
 {
-  "name": "facet-ui",
+  "name": "@projectmorrow/facet-ui",
   "version": "0.1.0",
   "description": "One JSON description of an interface, rendered to fit the person asking for it.",
   "type": "module",
@@ -24,7 +24,8 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "check": "npm run typecheck && npm run test"
+    "check": "npm run typecheck && npm run test",
+    "prepack": "npm run build"
   },
   "dependencies": {
     "zod": "^3.25.76"
@@ -33,5 +34,16 @@
     "@types/node": "^22.15.0",
     "typescript": "^5.9.3",
     "vitest": "^3.2.4"
+  },
+  "keywords": [
+    "generative-ui",
+    "json",
+    "ui-renderer",
+    "ai-agents",
+    "personalization"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }
