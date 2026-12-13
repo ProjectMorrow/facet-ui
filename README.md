@@ -34,11 +34,11 @@ support agent and a customer, without anyone writing three screens.
 ## Try it
 
 ```bash
-npx @projectmorrow/facet-ui explain examples/orders.document.json examples/finance-desktop.context.json
-npx @projectmorrow/facet-ui render  examples/orders.document.json examples/support-phone.context.json
+npx facet-ui-renderer explain examples/orders.document.json examples/finance-desktop.context.json
+npx facet-ui-renderer render  examples/orders.document.json examples/support-phone.context.json
 ```
 
-Or install it: \`npm install -g @projectmorrow/facet-ui\`.
+Or install it: \`npm install -g facet-ui-renderer\`.
 
 The same `examples/orders.document.json` produces a two-column dark interface
 for the finance context and a single-column light interface for the support

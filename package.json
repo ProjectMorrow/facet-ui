@@ -1,5 +1,5 @@
 {
-  "name": "@projectmorrow/facet-ui",
+  "name": "facet-ui-renderer",
   "version": "0.1.0",
   "description": "One JSON description of an interface, rendered to fit the person asking for it.",
   "type": "module",
