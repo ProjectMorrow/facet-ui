@@ -7,7 +7,7 @@
   "author": "ProjectMorrow",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ProjectMorrow/facet-ui"
+    "url": "git+https://github.com/ProjectMorrow/facet-ui.git"
   },
   "homepage": "https://github.com/ProjectMorrow/facet-ui#readme",
   "bugs": "https://github.com/ProjectMorrow/facet-ui/issues",
