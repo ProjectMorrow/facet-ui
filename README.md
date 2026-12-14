@@ -5,7 +5,9 @@
 **One JSON description. The interface that fits the person asking for it.**
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
-[![Status](https://img.shields.io/badge/status-design%20stage-orange.svg)](#status)
+[![Status](https://img.shields.io/badge/status-early%20prototype-orange.svg)](#status)
+[![npm](https://img.shields.io/npm/v/@projectmorrow/facet-ui?label=npm)](https://www.npmjs.com/package/@projectmorrow/facet-ui)
+[![CI](https://github.com/ProjectMorrow/facet-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/ProjectMorrow/facet-ui/actions/workflows/ci.yml)
 
 </div>
 
@@ -187,6 +189,8 @@ The full survey is in [`docs/RESEARCH.md`](./docs/RESEARCH.md).
    does it stay familiar?
 
 ## Contributing
+
+Questions and ideas go in [Discussions](https://github.com/ProjectMorrow/facet-ui/discussions).
 
 Work happens on the `dev` branch. The `main` and `dev` branches are protected, so
 changes arrive through pull requests. See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
