@@ -1,0 +1,5 @@
+{
+  "viewer": { "role": "support", "locale": "ar-EG" },
+  "environment": { "theme": "light", "device": "phone" },
+  "permissions": { "contact.customer": true, "issue.refund": false }
+}
