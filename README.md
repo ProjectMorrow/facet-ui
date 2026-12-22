@@ -48,6 +48,15 @@ context on a phone.
 
 **See it without building anything:** https://projectmorrow.github.io/facet-ui/demo/
 
+The [right-to-left demo](docs/demo/support-ar.html) changes the phone support
+context's viewer locale to `ar-EG`. Compare it with the
+[left-to-right version](docs/demo/support.html): the direction changes, but
+the English labels from the document are not translated.
+
+```bash
+npx @projectmorrow/facet-ui render examples/orders.document.json examples/support-phone-ar.context.json
+```
+
 ### What the first renderer decides
 
 | Choice | Rule today |

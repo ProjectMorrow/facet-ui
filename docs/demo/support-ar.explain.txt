@@ -1,0 +1,8 @@
+single-column: device of the viewer
+rtl: language of the viewer
+section primary: top: the fields that matter most
+  field disputed_orders: first: highlighted in the document
+  field overdue_orders: after the emphasised fields
+  field revenue_today: after the emphasised fields
+section actions: bottom: what the viewer may do
+  action contact.customer: allowed by permissions
